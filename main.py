@@ -26,9 +26,11 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
 
-# ---------------------------------------------------------------
-# Settings: change these paths if your files are somewhere else
-# ---------------------------------------------------------------
+
+# -------------------------------------------------------------------------------------------
+# Settings: change these paths if your files are somewhere else srsly it will crash otherwise
+# Zaid - fix: 11/25/26
+# -------------------------------------------------------------------------------------------
 KAGGLE_CSV = "itineraries.csv"          # the 30 GB Kaggle file
 KAGGLE_PARQUET = "flights.parquet"      # made once by step 1
 BTS_FILES = "data/bts/*.csv"            # BTS monthly files, April-November 2022
@@ -52,6 +54,7 @@ def make_parquet():
 
 # ---------------------------------------------------------------
 # Step 2: keep only ORD flights and clean them
+# fixed the not connectinos issue - Turbayar
 # ---------------------------------------------------------------
 def load_and_clean_ord():
     print("Step 2: loading flights to or from ORD...")
@@ -85,6 +88,7 @@ def load_and_clean_ord():
 
 # ---------------------------------------------------------------
 # Step 3: load the BTS delay data for our 16 airports
+# get the code base for this into a pdf for the presenation - Turbayar
 # ---------------------------------------------------------------
 def load_bts():
     print("Step 3: loading BTS on-time data...")
@@ -109,6 +113,7 @@ def load_bts():
 
 # ---------------------------------------------------------------
 # Step 4: predict whether a flight is delayed (15+ minutes late)
+# Khaliq - fix the bug where its causing the crash!!!
 # ---------------------------------------------------------------
 def run_models(bts):
     print("Step 4: training models...")
@@ -164,6 +169,7 @@ def run_models(bts):
 
 # ---------------------------------------------------------------
 # Run everything and print what goes into the report
+# Syed- it works now but doesnt run on my machine so try it with someone else
 # ---------------------------------------------------------------
 if __name__ == "__main__":
     make_parquet()
